@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
-        {{ __('Escribe el correo electrónico de tu usuario y nosotros te enviaremos un link para que actualices tu contraseña.') }}
+        {{ __('Enter your user email address and we will send you a link to update your password.') }}
     </div>
 
     <!-- Session Status -->
@@ -18,7 +18,7 @@
 
         <div class="flex items-center justify-end mt-4">
             <x-primary-button>
-                {{ __('Continuar') }}
+                {{ __('Continue') }}
             </x-primary-button>
         </div>
     </form>

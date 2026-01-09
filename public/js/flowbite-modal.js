@@ -13,7 +13,7 @@ $(document).ready(function () {
         const vehiclePlate = $(this).data("plate");
         const vehicleStartTime = $(this).data("start-time");
 
-        $(".modalTitle").html(`TIPO: ${vehicleType} | PLACA: ${vehiclePlate}`);
+        $(".modalTitle").html(`TYPE: ${vehicleType} | PLATE: ${vehiclePlate}`);
 
         $("#modalVehicleId").val(vehicleId);
         $("#modalStartTime").val(vehicleStartTime);

@@ -2,10 +2,10 @@
     <x-slot name="header">
         <h2
             class="flex items-center justify-between h-6 text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-            {{ __('Vehículos') }}
+            {{ __('Vehicles') }}
 
             <a href="{{ route('vehicles.create') }}"
-                class="px-5 py-3 text-sm font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">REGISTRAR</a>
+                class="px-5 py-3 text-sm font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">REGISTER</a>
         </h2>
     </x-slot>
 
@@ -17,7 +17,7 @@
             @if ($vehicles->isEmpty())
                 <div class="overflow-hidden bg-white shadow-sm dark:bg-gray-800 sm:rounded-lg">
                     <div class="p-6 text-center text-gray-900 dark:text-gray-100">
-                        {{ __('¡No se han encontrado registros el día de hoy!') }}
+                        {{ __('No records were found today!') }}
                     </div>
                 </div>
             @else
@@ -26,25 +26,28 @@
                         <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                             <tr>
                                 <th scope="col" class="px-6 py-3">
-                                    Estado
+                                    State
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Tipo
+                                    Type
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Placa
+                                    Plate
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Hora Entrada
+                                    Slot Number
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Tiempo Total
+                                    Entry Time
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Costo Final
+                                    Total Time
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Acciones
+                                    Final Cost
+                                </th>
+                                <th scope="col" class="px-6 py-3">
+                                    Actions
                                 </th>
                             </tr>
                         </thead>
@@ -55,10 +58,10 @@
                                     <td class="px-6 py-4 dark:text-white">
                                         @if ($vehicle->is_parked == '1')
                                             <span
-                                                class="bg-green-100 text-green-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">ACTIVO</span>
+                                                class="bg-green-100 text-green-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-green-900 dark:text-green-300">ACTIVE</span>
                                         @else
                                             <span
-                                                class="bg-red-100 text-red-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">FINALIZADO</span>
+                                                class="bg-red-100 text-red-800 text-sm font-medium mr-2 px-2.5 py-0.5 rounded dark:bg-red-900 dark:text-red-300">EXITED</span>
                                         @endif
                                     </td>
                                     <td scope="row" class="px-6 py-4 dark:text-white">
@@ -66,6 +69,9 @@
                                     </td>
                                     <td class="px-6 py-4 dark:text-white">
                                         {{ $vehicle->plate }}
+                                    </td>
+                                    <td class="px-6 py-4 dark:text-white">
+                                        {{ $vehicle->slot_number ?? '-' }}
                                     </td>
                                     <td class="px-6 py-4 dark:text-white">
                                         {{ $vehicle->start_time }}
@@ -88,10 +94,10 @@
                                     focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600
                                     dark:hover:bg-blue-700 dark:focus:ring-blue-800 modalToggleButton"
                                                 type="button">
-                                                Marcar Salida
+                                                Mark Exit
                                             </button>
                                         @else
-                                            $ {{ $vehicle->final_cost }}
+                                            ₱ {{ $vehicle->final_cost }}
                                         @endif
                                     </td>
                                     <td class="px-6 py-4">
@@ -150,21 +156,21 @@
                                     <input type="hidden" name="is_parked" id="modalIsParked" value="0">
 
                                     <div>
-                                        <label class="text-black dark:text-white">Hora de Entrada</label>
+                                        <label class="text-black dark:text-white">Check-in time</label>
                                         <input type="time" name="start_time" id="modalStartTime"
                                             class="w-full mb-4 text-black border-gray-200 rounded" step="1"
                                             readonly>
                                     </div>
 
                                     <div>
-                                        <label class="text-black dark:text-white">Hora de Salida</label>
+                                        <label class="text-black dark:text-white">Departure time</label>
                                         <input type="time" name="end_time" id="modalEndTime"
                                             class="w-full mb-4 text-black border-gray-200 rounded" step="1"
                                             readonly>
                                     </div>
 
                                     <div>
-                                        <label class="text-black dark:text-white">Tiempo Total</label>
+                                        <label class="text-black dark:text-white">Total Time</label>
                                         <input type="text" name="total_time" id="modalTotalTime"
                                             class="w-full mb-4 text-black border-gray-200 rounded" step="1"
                                             readonly>
@@ -175,10 +181,9 @@
                             <div
                                 class="flex flex-row p-6 space-x-2 border-t border-gray-200 rounded-b dark:border-gray-600">
                                 <button type="submit"
-                                    class="basis-1/2 text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800">Marcar
-                                    Salida</button>
+                                    class="basis-1/2 text-white bg-red-700 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-800">Mark Exit</button>
                                 <button data-modal-hide="staticModal" type="button"
-                                    class="basis-1/2 text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">Cancelar</button>
+                                    class="basis-1/2 text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 dark:focus:ring-gray-600">Cancel</button>
                             </div>
                         </form>
                     </div>
@@ -196,7 +201,7 @@
                                 stroke-width="2" d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
                         <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                            ¿Estás seguro de que deseas eliminar este vehículo?
+                            Are you sure you want to remove this vehicle?
                         </h3>
 
                         <form id="deleteVehicleForm" method="POST">
@@ -205,11 +210,11 @@
 
                             <button type="submit"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
-                                Sí, eliminar
+                                Yes, delete
                             </button>
                             <button type="button" data-modal-hide="delete-modal"
                                 class="py-2.5 px-5 ml-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                                Cancelar
+                                Cancel
                             </button>
                         </form>
                     </div>

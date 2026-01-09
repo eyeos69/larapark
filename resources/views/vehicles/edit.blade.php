@@ -2,7 +2,7 @@
     <x-slot name="header">
         <h2
             class="flex items-center justify-between h-6 text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-            {{ __('Editar Vehículo') }}
+            {{ __('Edit Vehicle') }}
         </h2>
     </x-slot>
 
@@ -15,7 +15,7 @@
 
                     <div class="grid gap-3 text-white lg:grid-cols-2">
                         <div>
-                            <label class="text-black dark:text-white">Tipo de Vehículo</label>
+                            <label class="text-black dark:text-white">Vehicle Type</label>
                             <span class="ml-3 text-red-400">
                                 @error('type')
                                     *{{ $message }}
@@ -30,7 +30,7 @@
                         </div>
 
                         <div>
-                            <label class="text-black dark:text-white">Placa</label>
+                            <label class="text-black dark:text-white">Plate</label>
                             <span class="ml-3 text-red-400">
                                 @error('plate')
                                     *{{ $message }}
@@ -42,7 +42,7 @@
                         </div>
 
                         <div>
-                            <label class="text-black dark:text-white">Fecha de Ingreso</label>
+                            <label class="text-black dark:text-white">Entry Date</label>
                             <span class="ml-3 text-red-400">
                                 @error('start_date')
                                     *{{ $message }}
@@ -54,7 +54,7 @@
                         </div>
 
                         <div>
-                            <label class="text-black dark:text-white">Fecha de Ingreso</label>
+                            <label class="text-black dark:text-white">Entry Date</label>
                             <span class="ml-3 text-red-400">
                                 @error('start_time')
                                     *{{ $message }}
@@ -70,10 +70,10 @@
 
                     <div class="flex items-center justify-between my-2">
                         <a href="{{ route('vehicles.index') }}"
-                            class="px-5 py-3 text-sm font-medium font-bold text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 focus:outline-none dark:focus:ring-red-800">VOLVER</a>
+                            class="px-5 py-3 text-sm font-medium font-bold text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 focus:outline-none dark:focus:ring-red-800">RETURN</a>
 
                         <button type="submit"
-                            class="px-5 py-3 text-sm font-medium font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">ENVIAR
+                            class="px-5 py-3 text-sm font-medium font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">SEND
                         </button>
                     </div>
                 </form>

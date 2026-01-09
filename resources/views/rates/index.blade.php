@@ -2,10 +2,10 @@
     <x-slot name="header">
         <h2
             class="flex items-center justify-between h-6 text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-            {{ __('Tarifas') }}
+            {{ __('Rates') }}
 
             <a href="{{ route('rates.create') }}"
-                class="px-5 py-3 text-sm font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">CREAR</a>
+                class="px-5 py-3 text-sm font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">CREATE</a>
         </h2>
     </x-slot>
 
@@ -17,7 +17,7 @@
             @if ($rates->isEmpty())
                 <div class="overflow-hidden bg-white shadow-sm dark:bg-gray-800 sm:rounded-lg">
                     <div class="p-6 text-center text-gray-900 dark:text-gray-100">
-                        {{ __('¡No se han encontrado tarifas!') }}
+                        {{ __('No rates found!') }}
                     </div>
                 </div>
             @else
@@ -27,13 +27,13 @@
                             class="text-xs text-center text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                             <tr>
                                 <th scope="col" class="px-6 py-3">
-                                    Nombre
+                                    Type
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Costo Por Hora
+                                    Cost Per Hour
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Acciones
+                                    Actions
                                 </th>
                             </tr>
                         </thead>
@@ -45,7 +45,7 @@
                                         {{ $rate->name }}
                                     </td>
                                     <td class="px-6 py-4 dark:text-white">
-                                        $ {{ $rate->cost_per_hour }}
+                                        ₱ {{ $rate->cost_per_hour }}
                                     </td>
                                     <td class="px-6 py-4">
                                         <div class="inline-flex">
@@ -90,7 +90,7 @@
                                 d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
                         <h3 class="mb-5 text-lg font-normal text-gray-500 dark:text-gray-400">
-                            ¿Estás seguro de que deseas eliminar esta tarifa?
+                            Are you sure you want to remove this fee?
                         </h3>
 
                         <form id="deleteForm" method="POST">
@@ -99,11 +99,11 @@
 
                             <button type="submit"
                                 class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
-                                Sí, eliminar
+                                Yes, delete
                             </button>
                             <button type="button" data-modal-hide="popup-modal"
                                 class="py-2.5 px-5 ml-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
-                                Cancelar
+                                Cancel
                             </button>
                         </form>
                     </div>

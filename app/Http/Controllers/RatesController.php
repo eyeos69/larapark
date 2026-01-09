@@ -35,7 +35,7 @@ class RatesController extends Controller
 
         $rate->save();
 
-        return redirect()->route('rates.index')->with('success','TARIFA CREADA');
+        return redirect()->route('rates.index')->with('success','RATE CREATED');
     }
 
     public function show(Rates $rates)
@@ -60,13 +60,13 @@ class RatesController extends Controller
             'cost_per_hour' => $request->cost_per_hour,
         ]);
 
-        return redirect()->route('rates.index')->with('success','TARIFA EDITADA');
+        return redirect()->route('rates.index')->with('success','RATE EDITED');
     }
 
     public function destroy(Rates $rate)
     {
         $rate->delete();
 
-        return back()->with('deleted','TARIFA ELIMINADA');
+        return back()->with('deleted','RATE DELETED');
     }
 }

@@ -39,17 +39,25 @@ class VehiclesController extends Controller
             'created_by' => 'required'
         ]);
 
+        $slot = $this->getAvailableSlot();
+
+        if ($slot === null) {
+            return back()->withErrors(['plate' => 'Parking is full']);
+        }
+
         $vehicle = Vehicles::create([
             'type' => $request->type,
             'plate' => strtoupper($request->plate),
+            'slot_number' => $slot,
             'start_date' => $request->start_date,
             'start_time' => $request->start_time,
             'created_by' => $request->created_by,
         ]);
 
+
         $vehicle->save();
 
-        return redirect()->route('vehicles.index')->with('success', 'VEHÍCULO CREADO');
+        return redirect()->route('vehicles.index')->with('success', 'VEHICLE CREATED');
     }
 
     public function show(Vehicles $vehicles)
@@ -82,25 +90,34 @@ class VehiclesController extends Controller
             'created_by' => $request->created_by,
         ]);
 
-        return redirect()->route('vehicles.index')->with('success', 'VEHÍCULO EDITADO');
+        return redirect()->route('vehicles.index')->with('success', 'VEHICLE EDITED');
     }
 
     public function destroy(Vehicles $vehicle)
     {
         $vehicle->delete();
 
-        return back()->with('deleted', 'VEHÍCULO ELIMINADO');
+        return back()->with('deleted', 'VEHICLE DELETED');
     }
 
     public function dashboard()
-    {
-        $vehicles_count = Vehicles::count();
-        $active_count = Vehicles::where('is_parked', TRUE)->count();
-        $money_count = Vehicles::where('is_parked', FALSE)->sum('final_cost');
+{
+    $TOTAL_SLOTS = config('parking.total_slots');
 
-        return view('dashboard', ['vehicles_count' => $vehicles_count, 'active_count' => $active_count, 'money_count' => $money_count]);
-    }
+    $vehicles_count = Vehicles::count();
+    $active_count = Vehicles::where('is_parked', 1)->count();
+    $money_count = Vehicles::where('is_parked', 0)->sum('final_cost');
 
+    $slots_available = $TOTAL_SLOTS - $active_count;
+
+    return view('dashboard', [
+        'vehicles_count' => $vehicles_count,
+        'active_count' => $active_count,
+        'money_count' => $money_count,
+        'slots_available' => $slots_available,
+        'total_slots' => $TOTAL_SLOTS,
+    ]);
+}
     public function close(Request $request)
     {
         $vehicle = Vehicles::find($request->id);
@@ -111,20 +128,43 @@ class VehiclesController extends Controller
         $total_time = $request->total_time; // Se recibe en HH:MM:SS
         list($hours, $minutes, $seconds) = explode(':', $total_time);
 
-        // Convertir a número total de horas con decimales
-        $total_hours = (int)$hours + ((int)$minutes / 60);
+        // Convert total time to seconds
+        $total_seconds = ((int)$hours * 3600) + ((int)$minutes * 60) + (int)$seconds;
 
-        // Calcular el costo total
-        $total_cost = ceil($total_hours) * $cost; // Se redondea hacia arriba para cobrar hora completa
+        // Always charge at least 1 hour if time > 0
+        $charged_hours = ceil($total_seconds / 3600);
+
+        // Calculate total cost
+        $total_cost = $charged_hours * $cost;
 
         $vehicle->update([
             'end_date' => $request->end_date,
             'end_time' => $request->end_time,
             'total_time' => $total_time,
             'final_cost' => $total_cost,
-            'is_parked' => $request->is_parked,
+            'is_parked' => 0,
+            'slot_number' => null,
         ]);
+        
 
-        return back()->with('success', 'SALIDA MARCADA');
+        return back()->with('success', 'MARKED EXIT');
     }
+    private function getAvailableSlot()
+    {
+    $totalSlots = config('parking.total_slots');
+
+    $usedSlots = Vehicles::where('is_parked', 1)
+        ->whereNotNull('slot_number')
+        ->pluck('slot_number')
+        ->toArray();
+
+    for ($i = 1; $i <= $totalSlots; $i++) {
+        if (!in_array($i, $usedSlots)) {
+            return $i;
+        }
+    }
+
+    return null; // parking full
+    }
+
 }

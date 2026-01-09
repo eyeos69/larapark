@@ -26,7 +26,7 @@ class HistoryController extends Controller
 
             return view('history.search', ['vehicles' => $vehicles, 'from' => $from, 'to' => $to]);
         } catch (\Exception $e) {
-            return back()->with('error', 'Formato de fecha inválido');
+            return back()->with('error', 'Invalid date format');
         }
     }
 }

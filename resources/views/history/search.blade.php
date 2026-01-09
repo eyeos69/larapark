@@ -5,8 +5,7 @@
             {{ __('Historial') }}
 
             <a href="{{ route('history.index') }}"
-                class="px-5 py-3 text-sm font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">NUEVA
-                BÚSQUEDA</a>
+                class="px-5 py-3 text-sm font-bold text-white bg-green-700 rounded-lg hover:bg-green-800 focus:ring-4 focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 focus:outline-none dark:focus:ring-green-800">NEW SEARCH</a>
         </h2>
     </x-slot>
 
@@ -16,7 +15,7 @@
             @if ($vehicles->isEmpty())
                 <div class="overflow-hidden bg-white shadow-sm dark:bg-gray-800 sm:rounded-lg">
                     <div class="p-6 text-center text-gray-900 dark:text-gray-100">
-                        <span>¡No se han encontrado registros entre las fechas {{ $from }} y {{ $to }}!</span>
+                        <span>No records were found between the dates {{ $from }} y {{ $to }}!</span>
                     </div>
                 </div>
             @else
@@ -25,25 +24,25 @@
                         <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
                             <tr>
                                 <th scope="col" class="px-6 py-3">
-                                    Fecha
+                                    Date
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Tipo
+                                    Type
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Placa
+                                    Plate
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Hora Entrada
+                                    Entry Time
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Hora Salida
+                                    Departure Time
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Tiempo Total
+                                    Total Time
                                 </th>
                                 <th scope="col" class="px-6 py-3">
-                                    Costo Final
+                                    Total Cost
                                 </th>
                             </tr>
                         </thead>
@@ -70,7 +69,7 @@
                                         {{ $vehicle->total_time }}
                                     </td>
                                     <td class="px-6 py-4 dark:text-white">
-                                        $ {{ $vehicle->final_cost }}
+                                        ₱ {{ $vehicle->final_cost }}
                                     </td>
                                 </tr>
                             @endforeach
